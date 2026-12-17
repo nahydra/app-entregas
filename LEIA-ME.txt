@@ -1,22 +1,22 @@
-APP DE ENTREGAS — VERSÃO 1.0
+APP DE ENTREGAS — VERSÃO PÚBLICA E SEM CADASTROS
 
-COMO USAR NO ANDROID
-1. Extraia o arquivo ZIP em um computador ou envie os arquivos para um serviço de hospedagem estática.
-2. Publique a pasta em um endereço HTTPS (por exemplo, GitHub Pages ou Netlify).
-3. Abra o endereço no Chrome do Android.
-4. No menu do Chrome, escolha "Instalar app" ou "Adicionar à tela inicial".
+Esta versão foi preparada para publicação na internet sem expor os clientes da planilha original.
 
-IMPORTANTE
-- O app armazena os dados no armazenamento local do navegador do aparelho.
-- Exporte um backup em Mais > Dados e segurança regularmente.
-- Os mapas e a navegação precisam de internet.
-- O mapa incorporado usa a pesquisa do Google Maps; a navegação externa abre o Google Maps.
-- O app não envia os dados da planilha para um servidor.
-- A primeira versão traz os 10 destinatários da planilha e os seis registros de garrafas.
-- Os preços iniciais são R$ 5,00/litro de leite e R$ 40,00/unidade de queijo.
+ANTES DE PUBLICAR
+1. Extraia todos os arquivos deste ZIP.
+2. Envie os arquivos diretamente para a raiz (pasta principal) do repositório GitHub.
+3. Confira se index.html, manifest.webmanifest, sw.js e icon.svg aparecem juntos na raiz.
+4. Ative GitHub Pages em Settings > Pages > Deploy from a branch > main > /(root) > Save.
 
-ARQUIVOS
-index.html: aplicativo
-manifest.webmanifest: configuração instalável
-sw.js: cache para uso offline
-icon.svg: ícone
+PRIMEIRO USO
+- O aplicativo começa sem entregas e sem controles de garrafas cadastrados.
+- Cadastre seus clientes e entregas diretamente pelo aplicativo.
+- Os preços iniciais são R$ 5,00 por litro de leite e R$ 40,00 por unidade de queijo; podem ser alterados em Mais > Configurações.
+- Os dados cadastrados ficam no armazenamento local do navegador/aparelho. Exporte backups regularmente.
+- O mapa e a abertura do Google Maps precisam de internet.
+
+PRIVACIDADE E LIMITAÇÕES
+- Esta versão não contém os nomes, endereços nem pedidos da planilha original.
+- O aplicativo não possui login nem sincronização entre aparelhos.
+- Como o site é público, não armazene informações que você não queira manter no próprio aparelho. Os registros criados no app ficam no navegador do aparelho, não no GitHub.
+- Para instalar como aplicativo no Android, abra o endereço HTTPS publicado no Chrome e use o menu > Instalar aplicativo (ou Adicionar à tela inicial).
