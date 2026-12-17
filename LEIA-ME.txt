@@ -1,4 +1,4 @@
-APP DE ENTREGAS — VERSÃO PÚBLICA E SEM CADASTROS
+APP DE ENTREGAS — VERSÃO 2.0 (CLIENTES E GARRAFAS)
 
 Esta versão foi preparada para publicação na internet sem expor os clientes da planilha original.
 
@@ -10,9 +10,12 @@ ANTES DE PUBLICAR
 
 PRIMEIRO USO
 - O aplicativo começa sem entregas e sem controles de garrafas cadastrados.
-- Cadastre seus clientes e entregas diretamente pelo aplicativo.
+- Cadastre clientes em Mais > Clientes salvos. Nome e endereço ficam disponíveis para reutilizar em novas entregas.
+- Ao criar uma entrega, escolha um cliente salvo para preencher nome e endereço automaticamente. Também é possível salvar um novo cliente diretamente pelo formulário da entrega.
+- Na entrega, informe quantas garrafas de 1,5 L, 2 L, 2,5 L e 3 L serão levadas. O app mostra a composição, quantidade de garrafas e litros totais; quando houver garrafas informadas, os litros do pedido são calculados automaticamente.
+- A composição das garrafas aparece no cartão da entrega e no resumo da entrega.
 - Os preços iniciais são R$ 5,00 por litro de leite e R$ 40,00 por unidade de queijo; podem ser alterados em Mais > Configurações.
-- Os dados cadastrados ficam no armazenamento local do navegador/aparelho. Exporte backups regularmente.
+- Os dados cadastrados (clientes e entregas) ficam no armazenamento local do navegador/aparelho. Exporte backups regularmente.
 - O mapa e a abertura do Google Maps precisam de internet.
 
 PRIVACIDADE E LIMITAÇÕES
