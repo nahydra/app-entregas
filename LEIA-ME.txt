@@ -27,3 +27,13 @@ PRIVACIDADE E LIMITAÇÕES
 - O aplicativo não possui login nem sincronização entre aparelhos.
 - Como o site é público, não armazene informações que você não queira manter no próprio aparelho. Os registros criados no app ficam no navegador do aparelho, não no GitHub.
 - Para instalar como aplicativo no Android, abra o endereço HTTPS publicado no Chrome e use o menu > Instalar aplicativo (ou Adicionar à tela inicial).
+
+
+ATUALIZAÇÃO V4 — ROTA OTIMIZADA
+- A rota pendente agora começa pela localização GPS do celular.
+- O app localiza os endereços com Nominatim/OpenStreetMap e calcula a sequência de visitas com OSRM.
+- Os endereços são considerados em Primavera do Leste, MT, Brasil.
+- A sequência otimizada é dividida em trechos de até quatro paradas para abrir no Google Maps.
+- É necessária conexão com a internet e permissão de localização.
+- Serviços públicos de mapas podem ter indisponibilidade ou limites de uso. Endereços ambíguos ou não encontrados precisam ser corrigidos no cadastro.
+- A otimização considera o trajeto viário estimado, não prevê trânsito ao vivo, obras ou restrições temporárias.

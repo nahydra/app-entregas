@@ -80,7 +80,74 @@ function mapQuery(d){return encodeURIComponent((d.address||d.name)+', Brasil')}
 function openDeliveryMap(id){let d=state.deliveries.find(x=>x.id===id);if(!d)return;mapId=id;go('map')}
 function openExternalMap(id){let d=state.deliveries.find(x=>x.id===id);if(!d)return;window.open(`https://www.google.com/maps/search/?api=1&query=${mapQuery(d)}`,'_blank')}
 function buildRouteSegments(ds,origin){let segments=[];for(let i=0;i<ds.length;i+=4){let group=ds.slice(i,i+4),destination=group[group.length-1],waypoints=group.slice(0,-1).map(d=>(d.address||d.name)+', Brasil');let params=new URLSearchParams({api:'1',origin,destination:(destination.address||destination.name)+', Brasil',travelmode:'driving'});if(waypoints.length)params.set('waypoints',waypoints.join('|'));segments.push({from:origin,to:destination.name,stops:group,url:'https://www.google.com/maps/dir/?'+params.toString()});origin=(destination.address||destination.name)+', Brasil'}return segments}
-function routeAll(){let ds=pending().filter(d=>(d.address||'').trim());if(!ds.length){alert('Não há endereços pendentes cadastrados.');return}if(!navigator.geolocation){alert('Este navegador não oferece acesso ao GPS. Você ainda pode abrir cada endereço individualmente pelo mapa.');return}if(!confirm('O aplicativo precisa acessar sua localização para iniciar a rota a partir de onde você está. Permitir o uso do GPS?'))return;let btn=document.activeElement;if(btn&&btn.tagName==='BUTTON'){btn.disabled=true;btn.textContent='Obtendo localização…'}navigator.geolocation.getCurrentPosition(pos=>{if(btn&&btn.tagName==='BUTTON'){btn.disabled=false;btn.textContent='Montar rota com pendentes'}let origin=`${pos.coords.latitude},${pos.coords.longitude}`;let segments=buildRouteSegments(ds,origin);let body=`<div class="details" style="margin:8px 0 14px">Ponto de partida: sua localização atual (GPS). ${ds.length} entrega(s) pendente(s), na ordem em que aparecem no aplicativo.</div>${segments.map((seg,i)=>`<article class="delivery"><b>Trecho ${i+1} de ${segments.length}</b><div class="details">${i===0?'Saída da sua localização atual':`Saída de ${escapeHTML(segments[i-1].to)}`}<br>Paradas: ${seg.stops.map(x=>escapeHTML(x.name)).join(' → ')}</div><button class="primary" type="button" onclick="openRouteUrl('${encodeURIComponent(seg.url)}')">Abrir trecho ${i+1} no Google Maps ↗</button></article>`).join('')}<p class="footnote">O Google Maps receberá até quatro destinos por trecho para manter compatibilidade com celulares. Abra os trechos em sequência. A ordem é a das entregas cadastradas; o aplicativo ainda não calcula o caminho mais curto.</p>`;openModal('Rota das entregas pendentes',body)},err=>{if(btn&&btn.tagName==='BUTTON'){btn.disabled=false;btn.textContent='Montar rota com pendentes'}let msg=err.code===1?'Permissão de localização negada. Autorize a localização para este site nas configurações do navegador.':err.code===2?'Não foi possível determinar sua localização. Verifique o GPS do celular.':'A solicitação de localização demorou demais. Tente novamente.';alert(msg)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+async function geocodeDelivery(d){
+  const key='entregas-geocode-v1';
+  let cache={};try{cache=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  const address=(d.address||d.name||'').trim();
+  const cacheKey=address.toLowerCase();
+  if(cache[cacheKey]&&Date.now()-cache[cacheKey].at<30*24*60*60*1000)return cache[cacheKey].coords;
+  const q=address+', Primavera do Leste, Mato Grosso, Brasil';
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q='+encodeURIComponent(q);
+  const response=await fetch(url,{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Não foi possível localizar "'+address+'".');
+  const results=await response.json();
+  if(!results.length)throw new Error('Endereço não encontrado: '+address+'. Confira o endereço do cliente.');
+  const coords=[Number(results[0].lon),Number(results[0].lat)];
+  cache[cacheKey]={coords,at:Date.now()};
+  try{localStorage.setItem(key,JSON.stringify(cache))}catch(e){}
+  return coords;
+}
+function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function optimizeStops(ds,origin){
+  if(ds.length>99)throw new Error('Otimização automática suporta até 99 entregas por rota. Divida as entregas em mais de um dia.');
+  const points=[origin];
+  for(let i=0;i<ds.length;i++){
+    if(i>0)await delay(1100);
+    points.push(await geocodeDelivery(ds[i]));
+  }
+  const coords=points.map(p=>p.join(',')).join(';');
+  const url='https://router.project-osrm.org/trip/v1/driving/'+coords+'?source=first&destination=last&roundtrip=false&overview=false&steps=false';
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('O serviço de rotas não respondeu. Tente novamente em alguns instantes.');
+  const result=await response.json();
+  if(result.code!=='Ok'||!result.trips||!result.trips.length)throw new Error('Não foi possível calcular uma rota para todos os endereços. Confira se os endereços estão completos.');
+  const ordered=[...result.waypoints].sort((a,b)=>a.waypoint_index-b.waypoint_index);
+  return ordered.filter(w=>w.waypoint_index!==0).map(w=>ds[w.waypoint_index-1]);
+}
+function buildRouteSegments(ds,origin){
+  let segments=[],from=origin;
+  for(let i=0;i<ds.length;i+=4){
+    const group=ds.slice(i,i+4),destination=group[group.length-1];
+    const waypoints=group.slice(0,-1).map(d=>(d.address||d.name)+', Primavera do Leste, MT, Brasil');
+    const params=new URLSearchParams({api:'1',origin:from,destination:(destination.address||destination.name)+', Primavera do Leste, MT, Brasil',travelmode:'driving'});
+    if(waypoints.length)params.set('waypoints',waypoints.join('|'));
+    segments.push({from,to:destination.name,stops:group,url:'https://www.google.com/maps/dir/?'+params.toString()});
+    from=(destination.address||destination.name)+', Primavera do Leste, MT, Brasil';
+  }
+  return segments;
+}
+function routeAll(){
+  let ds=pending().filter(d=>(d.address||'').trim());
+  if(!ds.length){alert('Não há endereços pendentes cadastrados.');return}
+  if(!navigator.geolocation){alert('Este navegador não oferece acesso ao GPS.');return}
+  if(!confirm('O aplicativo usará o GPS e serviços de mapas pela internet para calcular a sequência mais curta de entregas. Permitir o acesso à localização?'))return;
+  let btn=document.activeElement;
+  if(btn&&btn.tagName==='BUTTON'){btn.disabled=true;btn.textContent='Calculando rota…'}
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const origin=[pos.coords.longitude,pos.coords.latitude];
+    try{
+      const ordered=await optimizeStops(ds,origin);
+      const segments=buildRouteSegments(ordered,origin.join(','));
+      const body=`<div class="details" style="margin:8px 0 14px">Partida: sua localização atual (GPS). ${ordered.length} entrega(s) organizada(s) por sequência otimizada. A ordem foi calculada considerando o trajeto viário disponível.</div>${segments.map((seg,i)=>`<article class="delivery"><b>Trecho ${i+1} de ${segments.length}</b><div class="details">${i===0?'Saída da sua localização atual':`Saída de ${escapeHTML(segments[i-1].to)}`}<br>Paradas: ${seg.stops.map((x,j)=>`${i*4+j+1}. ${escapeHTML(x.name)}`).join(' → ')}</div><button class="primary" type="button" onclick="openRouteUrl('${encodeURIComponent(seg.url)}')">Abrir trecho ${i+1} no Google Maps ↗</button></article>`).join('')}<p class="footnote">A sequência é otimizada pelo serviço de roteamento OpenStreetMap/OSRM e os trechos são abertos no Google Maps. A otimização é uma estimativa: trânsito, obras, restrições e acessos locais podem alterar o melhor percurso. Endereços não localizados precisam ser corrigidos.</p>`;
+      openModal('Rota otimizada das entregas',body);
+    }catch(err){alert(err.message||'Não foi possível otimizar a rota. Verifique sua conexão e os endereços.')}
+    finally{if(btn&&btn.tagName==='BUTTON'){btn.disabled=false;btn.textContent='Montar rota com pendentes'}}
+  },err=>{
+    if(btn&&btn.tagName==='BUTTON'){btn.disabled=false;btn.textContent='Montar rota com pendentes'}
+    let msg=err.code===1?'Permissão de localização negada. Autorize a localização para este site nas configurações do navegador.':err.code===2?'Não foi possível determinar sua localização. Verifique o GPS do celular.':'A solicitação de localização demorou demais. Tente novamente.';
+    alert(msg)
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:60000})
+}
 function openRouteUrl(encoded){let url=decodeURIComponent(encoded);window.open(url,'_blank','noopener') }
 function exportBackup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-entregas-'+todayISO()+'.json';a.click();URL.revokeObjectURL(a.href)}
 function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.deliveries)||!x.prices)throw Error();if(!Array.isArray(x.clients))x.clients=[];if(!Array.isArray(x.bottles))x.bottles=[];if(confirm('Substituir os dados atuais pelos dados do backup?')){state=x;save();render();alert('Backup importado.')}}catch(err){alert('Arquivo de backup inválido.')}};r.readAsText(f)}
