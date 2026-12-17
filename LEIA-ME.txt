@@ -1,4 +1,4 @@
-APP DE ENTREGAS — VERSÃO 2.0 (CLIENTES E GARRAFAS)
+APP DE ENTREGAS — VERSÃO 3.0 (ROTAS COM GPS)
 
 Esta versão foi preparada para publicação na internet sem expor os clientes da planilha original.
 
@@ -16,6 +16,10 @@ PRIMEIRO USO
 - A composição das garrafas aparece no cartão da entrega e no resumo da entrega.
 - Os preços iniciais são R$ 5,00 por litro de leite e R$ 40,00 por unidade de queijo; podem ser alterados em Mais > Configurações.
 - Os dados cadastrados (clientes e entregas) ficam no armazenamento local do navegador/aparelho. Exporte backups regularmente.
+- Na aba Rotas, use “Montar rota com pendentes” para pedir a localização GPS atual e iniciar a rota a partir dela.
+- Autorize a localização do site quando o Chrome solicitar; o GPS exige HTTPS e permissão do usuário.
+- Para compatibilidade com o Google Maps em celulares, o aplicativo divide mais de quatro entregas em trechos. Abra cada trecho em sequência.
+- Os destinos seguem a ordem em que as entregas aparecem no aplicativo; ainda não há cálculo automático da menor distância.
 - O mapa e a abertura do Google Maps precisam de internet.
 
 PRIVACIDADE E LIMITAÇÕES
