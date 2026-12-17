@@ -1,0 +1,22 @@
+APP DE ENTREGAS — VERSÃO 1.0
+
+COMO USAR NO ANDROID
+1. Extraia o arquivo ZIP em um computador ou envie os arquivos para um serviço de hospedagem estática.
+2. Publique a pasta em um endereço HTTPS (por exemplo, GitHub Pages ou Netlify).
+3. Abra o endereço no Chrome do Android.
+4. No menu do Chrome, escolha "Instalar app" ou "Adicionar à tela inicial".
+
+IMPORTANTE
+- O app armazena os dados no armazenamento local do navegador do aparelho.
+- Exporte um backup em Mais > Dados e segurança regularmente.
+- Os mapas e a navegação precisam de internet.
+- O mapa incorporado usa a pesquisa do Google Maps; a navegação externa abre o Google Maps.
+- O app não envia os dados da planilha para um servidor.
+- A primeira versão traz os 10 destinatários da planilha e os seis registros de garrafas.
+- Os preços iniciais são R$ 5,00/litro de leite e R$ 40,00/unidade de queijo.
+
+ARQUIVOS
+index.html: aplicativo
+manifest.webmanifest: configuração instalável
+sw.js: cache para uso offline
+icon.svg: ícone

@@ -1,0 +1,17 @@
+{
+  "name": "Entregas • Controle",
+  "short_name": "Entregas",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5f2",
+  "theme_color": "#15251f",
+  "description": "Controle pessoal de entregas de leite e queijo.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
