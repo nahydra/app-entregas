@@ -1,4 +1,4 @@
-APP DE ENTREGAS — VERSÃO 3.0 (ROTAS COM GPS)
+GIROENTREGAS — VERSÃO 6.0
 
 Esta versão foi preparada para publicação na internet sem expor os clientes da planilha original.
 
@@ -37,3 +37,15 @@ ATUALIZAÇÃO V4 — ROTA OTIMIZADA
 - É necessária conexão com a internet e permissão de localização.
 - Serviços públicos de mapas podem ter indisponibilidade ou limites de uso. Endereços ambíguos ou não encontrados precisam ser corrigidos no cadastro.
 - A otimização considera o trajeto viário estimado, não prevê trânsito ao vivo, obras ou restrições temporárias.
+
+
+Versão 5.0 - melhorias solicitadas:
+- Botão direto em cada cartão para marcar/desmarcar pagamento, sem abrir a edição.
+- A tela de entregas abre inicialmente filtrada por Pendentes. Use os filtros para ver Entregues, Canceladas ou Todas.
+
+
+VERSÃO 6.0 — IDENTIDADE VISUAL
+- Nome do aplicativo: GiroEntregas (nome curto: Giro).
+- Ícone atualizado com símbolo de rota, marcador de localização e garrafa.
+- A atualização mantém a chave de armazenamento local usada nas versões anteriores; os dados existentes no mesmo navegador/aparelho devem continuar disponíveis. Faça backup antes de atualizar.
+- O nome comercial configurado pelo usuário nas Configurações continua independente do nome GiroEntregas.

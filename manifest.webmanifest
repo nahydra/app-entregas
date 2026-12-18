@@ -1,11 +1,11 @@
 {
-  "name": "Entregas • Controle",
-  "short_name": "Entregas",
+  "name": "GiroEntregas",
+  "short_name": "Giro",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f3f5f2",
-  "theme_color": "#15251f",
-  "description": "Controle pessoal de entregas de leite e queijo.",
+  "theme_color": "#142820",
+  "description": "Organize entregas, clientes, pagamentos e rotas.",
   "icons": [
     {
       "src": "icon.svg",
