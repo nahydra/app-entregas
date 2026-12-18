@@ -49,3 +49,11 @@ VERSÃO 6.0 — IDENTIDADE VISUAL
 - Ícone atualizado com símbolo de rota, marcador de localização e garrafa.
 - A atualização mantém a chave de armazenamento local usada nas versões anteriores; os dados existentes no mesmo navegador/aparelho devem continuar disponíveis. Faça backup antes de atualizar.
 - O nome comercial configurado pelo usuário nas Configurações continua independente do nome GiroEntregas.
+
+
+VERSÃO 7.0 — ORGANIZAÇÃO DIÁRIA
+- Ao concluir uma entrega, as quantidades de garrafas do destinatário no Controle de Garrafas são zeradas; o cadastro do destinatário permanece.
+- Removido o contador de entregas cadastradas da tela inicial.
+- A tela inicial mostra entregas realizadas hoje. A contagem considera a data em que a entrega foi marcada como concluída e reinicia automaticamente na virada do dia.
+- A lista de entregas é agrupada por data de entrega, da mais recente para a mais antiga.
+- Entregas antigas já concluídas, sem registro da data de conclusão, não entram retroativamente na contagem de hoje.
